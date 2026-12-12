@@ -1,9 +1,9 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:238636&height=180&section=header&text=Muhammad%20Esmael&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Laravel%20%26%20PHP%20Developer&descAlignY=58&descSize=18" width="100%" alt="Header" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:238636&height=180&section=header&text=Muhammad%20Esmael&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Laravel%20%7C%20PHP%20Developer&descAlignY=58&descSize=18" width="100%" alt="Header" />
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=2EA043&center=true&vCenter=true&width=520&lines=Turning+ideas+into+functional+code;Building+scalable+web+solutions;Passionate+about+clean+architecture" alt="Typing intro" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=2EA043&center=true&vCenter=true&width=600&lines=Turning+ideas+into+functional+code;Building+scalable+web+solutions;Passionate+about+clean+architecture" alt="Typing intro" />
 </a>
 
 <br>
@@ -25,18 +25,12 @@
 ### 📊 GitHub Stats
 
 <div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Hamoi1&show_icons=true&include_all_commits=true&count_private=true&theme=github_dark&hide_border=true&bg_color=0d1117" alt="GitHub Stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Hamoi1&layout=compact&langs_count=8&theme=github_dark&hide_border=true&bg_color=0d1117" alt="Top Languages" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Hamoi1&show_icons=true&include_all_commits=true&count_private=true&theme=github_dark&hide_border=true&bg_color=0d1117&disable_animations=true" alt="GitHub Stats" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Hamoi1&layout=compact&langs_count=8&theme=github_dark&hide_border=true&bg_color=0d1117&disable_animations=true" alt="Top Languages" />
 </div>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=Hamoi1&theme=github-dark-blue&hide_border=true&background=0d1117" alt="GitHub Streak" />
-</div>
-
-### 📈 Contribution Activity
-
-<div align="center">
-  <img width="100%" src="https://ghchart.rshah.org/2ea043/Hamoi1" alt="Contribution Graph" />
+  <img src="https://streak-stats.demolab.com?user=Hamoi1&theme=github-dark-blue&hide_border=true&background=0d1117&disable_animations=true" alt="GitHub Streak" />
 </div>
 
 <div align="center">
