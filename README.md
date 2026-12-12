@@ -36,7 +36,7 @@
 ### 📈 Contribution Activity
 
 <div align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Hamoi1&theme=github-compact&hide_border=true&bg_color=0d1117&color=2ea043&line=238636&point=ffffff&area=true" alt="Activity Graph" />
+  <img width="100%" src="https://ghchart.rshah.org/2ea043/Hamoi1" alt="Contribution Graph" />
 </div>
 
 <div align="center">
