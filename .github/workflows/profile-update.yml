@@ -1,0 +1,70 @@
+name: Nightly profile update
+
+on:
+  schedule:
+    - cron: "30 21 * * *" # 00:30 Asia/Baghdad (UTC+3)
+  workflow_dispatch:
+
+# Nothing gets access unless a job asks for it below.
+permissions: {}
+
+concurrency: profile-update
+
+jobs:
+  # Only our own script gets write access; it can change README.md and nothing else.
+  sync-readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Sync README with CV
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_cv.py --commit
+
+  # Third-party snake tool runs with read-only access and cannot change the repo.
+  build-snake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.gif
+            dist/github-snake-dark.gif?palette=github-dark
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: snake
+          path: dist
+          retention-days: 1
+
+  # Plain git, no third-party code: replaces the output branch with the two GIFs only.
+  publish-snake:
+    needs: build-snake
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: snake
+          path: dist
+      - name: Push to output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: dist
+        run: |
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add github-snake.gif github-snake-dark.gif
+          git commit -q -m "chore: update snake"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
