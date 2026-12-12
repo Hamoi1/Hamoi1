@@ -11,8 +11,8 @@ permissions: {}
 concurrency: profile-update
 
 jobs:
-  # Only our own script gets write access; it can change README.md and nothing else.
-  sync-readme:
+  # Only our own script gets write access; it can change terminal.svg and nothing else.
+  sync-card:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Sync README with CV
+      - name: Sync profile card with CV
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/sync_cv.py --commit
